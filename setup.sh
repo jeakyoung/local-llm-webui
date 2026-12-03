@@ -17,6 +17,15 @@ if ! command -v docker >/dev/null 2>&1; then
   exit 1
 fi
 
+OLLAMA_CONTEXT_LENGTH="${OLLAMA_CONTEXT_LENGTH:-16384}"
+if command -v systemctl >/dev/null 2>&1 && systemctl is-enabled ollama >/dev/null 2>&1; then
+  echo "==> Setting Ollama context length to ${OLLAMA_CONTEXT_LENGTH}"
+  sudo mkdir -p /etc/systemd/system/ollama.service.d
+  printf '[Service]\nEnvironment="OLLAMA_CONTEXT_LENGTH=%s"\n' "${OLLAMA_CONTEXT_LENGTH}" | sudo tee /etc/systemd/system/ollama.service.d/override.conf >/dev/null
+  sudo systemctl daemon-reload
+  sudo systemctl restart ollama
+fi
+
 echo "==> Pulling model: ${MODEL}"
 ollama pull "${MODEL}"
 

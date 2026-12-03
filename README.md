@@ -48,3 +48,15 @@ docker compose up -d     # Open WebUI 재시작
 ## 포트 변경
 
 `docker-compose.yml`의 `PORT` 환경변수를 바꾸면 됩니다.
+
+## 컨텍스트 길이 (num_ctx)
+
+Ollama 기본 컨텍스트 길이는 4096입니다. `tools`/`thinking` 기능이 있는 모델(예: gemma4)은 Open WebUI가 자동으로 수천 토큰의 시스템/도구 프롬프트를 덧붙이기 때문에, 긴 코드/문서를 붙여넣으면 "prompt is longer than context length" 에러가 쉽게 발생합니다.
+
+`setup.sh`는 기본값으로 `OLLAMA_CONTEXT_LENGTH=16384`를 systemd 서비스에 설정합니다. 더 늘리고 싶으면:
+
+```bash
+OLLAMA_CONTEXT_LENGTH=32768 ./setup.sh
+```
+
+VRAM이 넉넉하지 않다면(8GB 이하) 너무 크게 잡으면 모델 로딩이 느려지거나 일부가 CPU로 오프로드될 수 있습니다.
