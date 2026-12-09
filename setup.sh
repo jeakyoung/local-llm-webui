@@ -29,9 +29,10 @@ fi
 echo "==> Pulling model: ${MODEL}"
 ollama pull "${MODEL}"
 
-echo "==> Starting Open WebUI"
-docker compose up -d
+echo "==> Starting Open WebUI + agent runtime"
+OLLAMA_MODEL="${MODEL}" docker compose up -d --build
 
 echo
 echo "Done. Open WebUI: http://localhost:38080"
+echo "Agent runtime (OpenAI-compatible): http://localhost:38081/v1"
 echo "Model running: ${MODEL}"

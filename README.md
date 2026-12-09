@@ -6,6 +6,7 @@ Ollama + Qwen3 + Open WebUI 로컬 LLM 환경.
 
 - **Ollama**: 호스트(WSL/Linux)에 네이티브로 설치되어 GPU를 직접 사용
 - **Open WebUI**: Docker 컨테이너로 실행, host 네트워크 모드로 로컬 Ollama(`127.0.0.1:11434`)에 연결
+- **agent-runtime**: LangGraph 기반 에이전트 런타임. Ollama를 감싸서 OpenAI 호환 API(`http://127.0.0.1:38081/v1`)로 노출한다. Open WebUI에 별도 Connection으로 등록하면 기존 Ollama 모델과 나란히 선택할 수 있다. 자세한 내용은 [agent-runtime/README.md](agent-runtime/README.md) 참고.
 
 ## 요구사항
 

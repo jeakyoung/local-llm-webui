@@ -1,1 +1,4 @@
 *.log
+.venv/
+__pycache__/
+agent-runtime/data/app.db

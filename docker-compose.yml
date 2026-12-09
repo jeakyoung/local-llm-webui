@@ -6,8 +6,23 @@ services:
     environment:
       - OLLAMA_BASE_URL=http://127.0.0.1:11434
       - PORT=38080
+      # Only takes effect on a brand-new data volume: Open WebUI seeds these
+      # as the Connections list's default value, but never overwrites it once
+      # a value already exists in the DB (see open_webui/models/config.py
+      # Config.seed_defaults). Existing deployments are unaffected.
+      - OPENAI_API_BASE_URLS=https://api.openai.com/v1;http://127.0.0.1:38081/v1
+      - OPENAI_API_KEYS=;local
     volumes:
       - open-webui-data:/app/backend/data
+    restart: unless-stopped
+
+  agent-runtime:
+    build: ./agent-runtime
+    container_name: agent-runtime
+    network_mode: host
+    environment:
+      - OLLAMA_BASE_URL=http://127.0.0.1:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen3:8b}
     restart: unless-stopped
 
 volumes:
